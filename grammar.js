@@ -13,9 +13,24 @@ module.exports = grammar({
                     $.variable,
                     $.script_variable,
                     $.variable_declaration,
+                    $.proto_directive,
                     $.comment,
                     $.request,
                 ),
+            ),
+
+        // httpyac directive for gRPC proto files when the server
+        // does not have reflection enabled, e.g.:
+        //   proto < ./protos/mission.proto
+        // See https://httpyac.github.io/guide/request.html#grpc
+        proto_directive: ($) =>
+            seq(
+                "proto",
+                $._whitespace,
+                "<",
+                $._whitespace,
+                field("file_path", alias($._line, $.path)),
+                optional(/\n/),
             ),
 
         comment: (_) => token(seq("#", /.*/)),

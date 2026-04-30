@@ -32,6 +32,10 @@
           "named": true
         },
         {
+          "type": "proto_directive",
+          "named": true
+        },
+        {
           "type": "request",
           "named": true
         },
@@ -241,6 +245,22 @@
     "type": "port",
     "named": true,
     "fields": {}
+  },
+  {
+    "type": "proto_directive",
+    "named": true,
+    "fields": {
+      "file_path": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "path",
+            "named": true
+          }
+        ]
+      }
+    }
   },
   {
     "type": "query_param",
@@ -690,6 +710,10 @@
   },
   {
     "type": "pres",
+    "named": false
+  },
+  {
+    "type": "proto",
     "named": false
   },
   {
