@@ -472,6 +472,10 @@
             "named": true
           },
           {
+            "type": "raw_value",
+            "named": true
+          },
+          {
             "type": "string",
             "named": true
           }
@@ -691,6 +695,10 @@
   {
     "type": "query",
     "named": false
+  },
+  {
+    "type": "raw_value",
+    "named": true
   },
   {
     "type": "reload",

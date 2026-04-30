@@ -1153,6 +1153,15 @@
                   {
                     "type": "SYMBOL",
                     "name": "string"
+                  },
+                  {
+                    "type": "ALIAS",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "_line"
+                    },
+                    "named": true,
+                    "value": "raw_value"
                   }
                 ]
               }

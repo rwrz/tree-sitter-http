@@ -218,7 +218,13 @@ module.exports = grammar({
                     optional($._whitespace),
                     "=",
                     optional($._whitespace),
-                    field("value", choice($.number, $.boolean, $.string)),
+                    field("value", choice(
+                        $.number,
+                        $.boolean,
+                        $.string,
+                        // JetBrains-style unquoted values (URLs, identifiers, ...)
+                        alias($._line, $.raw_value),
+                    )),
                 ),
             ),
 
