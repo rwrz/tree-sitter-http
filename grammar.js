@@ -20,9 +20,11 @@ module.exports = grammar({
 
         comment: (_) => token(seq("#", /.*/)),
 
-        // LIST http verb is arbitrary and required to use vaultproject
+        // LIST http verb is arbitrary and required to use vaultproject.
+        // GRPC / WEBSOCKET / GRAPHQL are JetBrains-style request kinds
+        // (see https://www.jetbrains.com/help/idea/exploring-http-syntax.html).
         method: ($) =>
-            /(OPTIONS|GET|HEAD|POST|PUT|DELETE|TRACE|CONNECT|PATCH|LIST)/,
+            /(OPTIONS|GET|HEAD|POST|PUT|DELETE|TRACE|CONNECT|PATCH|LIST|GRPC|WEBSOCKET|GRAPHQL)/,
 
         host: ($) => seq($.identifier, optional($.port)),
         port: ($) => seq(":", /\d+/),
@@ -51,6 +53,10 @@ module.exports = grammar({
                 "file",
                 "ftp",
                 "geo",
+                "graphql",
+                "graphqls",
+                "grpc",
+                "grpcs",
                 "h323",
                 "http",
                 "https",
@@ -172,7 +178,10 @@ module.exports = grammar({
                     ":",
                     optional($._whitespace),
                     field("value", alias(choice(
-                        /[a-zA-Z0-9_\-\/\s]+\n/,
+                        // Permissive: any non-newline run.
+                        // Header values can contain ", =, ;, *, etc.
+                        // (RFC 7230 token + quoted-string + arbitrary text).
+                        /[^\n]+\n/,
                         $.host_url,
                     ), $.value)),
                 ),
@@ -225,8 +234,13 @@ module.exports = grammar({
 
         // the final optional is for improving readability just in case
         json_body: ($) =>
-            seq(choice(/\{\n/, /\[\n/), repeat1($._line),
-                choice(/\}\n/, /\]\n/), optional(/\n/)),
+            choice(
+                // empty {} or [] (with optional whitespace inside)
+                token(/\{[ \t]*\}\n?/),
+                token(/\[[ \t]*\]\n?/),
+                seq(choice(/\{\n/, /\[\n/), repeat1($._line),
+                    choice(/\}\n/, /\]\n/), optional(/\n/)),
+            ),
 
         // the final optional is for improving readability just in case
         graphql_body: ($) =>

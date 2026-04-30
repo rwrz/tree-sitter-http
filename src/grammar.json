@@ -48,7 +48,7 @@
     },
     "method": {
       "type": "PATTERN",
-      "value": "(OPTIONS|GET|HEAD|POST|PUT|DELETE|TRACE|CONNECT|PATCH|LIST)"
+      "value": "(OPTIONS|GET|HEAD|POST|PUT|DELETE|TRACE|CONNECT|PATCH|LIST|GRPC|WEBSOCKET|GRAPHQL)"
     },
     "host": {
       "type": "SEQ",
@@ -208,6 +208,22 @@
         {
           "type": "STRING",
           "value": "geo"
+        },
+        {
+          "type": "STRING",
+          "value": "graphql"
+        },
+        {
+          "type": "STRING",
+          "value": "graphqls"
+        },
+        {
+          "type": "STRING",
+          "value": "grpc"
+        },
+        {
+          "type": "STRING",
+          "value": "grpcs"
         },
         {
           "type": "STRING",
@@ -927,7 +943,7 @@
                   "members": [
                     {
                       "type": "PATTERN",
-                      "value": "[a-zA-Z0-9_\\-\\/\\s]+\\n"
+                      "value": "[^\\n]+\\n"
                     },
                     {
                       "type": "SYMBOL",
@@ -1185,50 +1201,69 @@
       ]
     },
     "json_body": {
-      "type": "SEQ",
+      "type": "CHOICE",
       "members": [
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "PATTERN",
-              "value": "\\{\\n"
-            },
-            {
-              "type": "PATTERN",
-              "value": "\\[\\n"
-            }
-          ]
-        },
-        {
-          "type": "REPEAT1",
+          "type": "TOKEN",
           "content": {
-            "type": "SYMBOL",
-            "name": "_line"
+            "type": "PATTERN",
+            "value": "\\{[ \\t]*\\}\\n?"
           }
         },
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "PATTERN",
-              "value": "\\}\\n"
-            },
-            {
-              "type": "PATTERN",
-              "value": "\\]\\n"
-            }
-          ]
+          "type": "TOKEN",
+          "content": {
+            "type": "PATTERN",
+            "value": "\\[[ \\t]*\\]\\n?"
+          }
         },
         {
-          "type": "CHOICE",
+          "type": "SEQ",
           "members": [
             {
-              "type": "PATTERN",
-              "value": "\\n"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "PATTERN",
+                  "value": "\\{\\n"
+                },
+                {
+                  "type": "PATTERN",
+                  "value": "\\[\\n"
+                }
+              ]
             },
             {
-              "type": "BLANK"
+              "type": "REPEAT1",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_line"
+              }
+            },
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "PATTERN",
+                  "value": "\\}\\n"
+                },
+                {
+                  "type": "PATTERN",
+                  "value": "\\]\\n"
+                }
+              ]
+            },
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "PATTERN",
+                  "value": "\\n"
+                },
+                {
+                  "type": "BLANK"
+                }
+              ]
             }
           ]
         }

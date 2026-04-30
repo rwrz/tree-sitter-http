@@ -597,6 +597,22 @@
     "named": false
   },
   {
+    "type": "graphql",
+    "named": false
+  },
+  {
+    "type": "graphqls",
+    "named": false
+  },
+  {
+    "type": "grpc",
+    "named": false
+  },
+  {
+    "type": "grpcs",
+    "named": false
+  },
+  {
     "type": "h323",
     "named": false
   },
